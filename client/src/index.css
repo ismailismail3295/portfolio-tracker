@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Finance dashboard palette: deep navy + sky accent */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 222 47% 14%;
+    --secondary-foreground: 210 40% 80%;
+
+    --muted: 222 47% 14%;
+    --muted-foreground: 210 15% 55%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 30% 16%;
+    --input: 222 30% 16%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --color-buy: #22c55e;
+    --color-hold: #f59e0b;
+    --color-sell: #ef4444;
+    --color-buy-bg: rgba(34, 197, 94, 0.12);
+    --color-hold-bg: rgba(245, 158, 11, 0.12);
+    --color-sell-bg: rgba(239, 68, 68, 0.12);
+    --color-positive: #22c55e;
+    --color-negative: #ef4444;
+    --color-neutral: #94a3b8;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', monospace;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 222 47% 14%;
+    --secondary-foreground: 210 40% 80%;
+    --muted: 222 47% 14%;
+    --muted-foreground: 210 15% 55%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 222 47% 6%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 30% 16%;
+    --input: 222 30% 16%;
+    --ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border box-border;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+/* Signal badges */
+.signal-buy {
+  color: var(--color-buy);
+  background: var(--color-buy-bg);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+.signal-hold {
+  color: var(--color-hold);
+  background: var(--color-hold-bg);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+.signal-sell {
+  color: var(--color-sell);
+  background: var(--color-sell-bg);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* Score bar */
+.score-bar-fill-buy { background: var(--color-buy); }
+.score-bar-fill-hold { background: var(--color-hold); }
+.score-bar-fill-sell { background: var(--color-sell); }
+
+/* Positive / negative values */
+.positive { color: var(--color-positive); }
+.negative { color: var(--color-negative); }
+.neutral { color: var(--color-neutral); }
+
+/* Skeleton pulse */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+.skeleton {
+  background: hsl(var(--secondary));
+  border-radius: 4px;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* Table sticky header */
+.portfolio-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: hsl(222 47% 7%);
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }

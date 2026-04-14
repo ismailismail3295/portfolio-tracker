@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: portfolio-tracker
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: node dist/index.cjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FINNHUB_API_KEY
+        value: d7f07j9r01qi33g7t62gd7f07j9r01qi33g7t630
